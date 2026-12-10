@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier · Formadev</title>
+<meta name="claude:search" content="Panier de formations en ligne Formadev avec total HT, TVA, TTC et bouton pour retirer une ligne. Palette crème, noir, bleu et vert, boutons en pilule, titres en Anton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design system Formadev : fond papier, encre, bleu primaire, vert secondaire, accent rose. Une colonne centrée, boutons et champs en pilule. */
+:root{
+  --paper:#fffbf6; --ink:#120e0d; --grey:#6b6b63; --border:#e3dad3;
+  --blue:#41bad5; --deep:#425ed6; --light:#a0d8e4; --green:#42d6c1; --dgreen:#42d68f; --pink:#d6427b; --err:#b8325f;
+  --display:'Anton','Impact',sans-serif; --body:'Archivo',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100%}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(40px,8vw,64px)}
+h2{font-size:26px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);background:var(--paper);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:26px;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--blue);position:relative;overflow:hidden;display:block}
+.logo i::before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--deep);left:-5px;top:-5px}
+.logo i::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--pink);right:2px;bottom:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+nav a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+nav a:hover{border-color:var(--ink)}
+.badge{min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px}
+main{padding:40px 0 72px}
+.lead{color:var(--grey);margin:12px 0 0;max-width:56ch}
+.head{margin-bottom:32px}
+.head h1 span{color:var(--blue)}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:500;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2a2321}
+.btn.blue{background:var(--deep);border-color:var(--deep)}
+.btn.blue:hover{background:#364fb8}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{height:36px;padding:0 16px;font-size:13px;font-weight:600}
+.btn[disabled]{background:var(--border);border-color:var(--border);color:var(--grey);cursor:not-allowed}
+.block{width:100%}
+/* panier */
+.cart{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+@media (max-width:820px){.cart{grid-template-columns:minmax(0,1fr)}}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:24px;padding:14px 16px 14px 14px}
+.thumb{width:72px;height:72px;border-radius:18px;position:relative;overflow:hidden}
+.thumb b{position:absolute;border-radius:50%}
+.item h3{margin:0;font-size:17px;font-weight:700;line-height:1.25}
+.meta{color:var(--grey);font-size:13px;margin:2px 0 0}
+.price{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rm{margin-top:8px}
+.right{display:flex;flex-direction:column;align-items:flex-end}
+@media (max-width:480px){.item{grid-template-columns:56px minmax(0,1fr)}.thumb{width:56px;height:56px}.right{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center}.rm{margin:0}}
+.sum{background:#fff;border:1px solid var(--border);border-radius:28px;padding:24px;position:sticky;top:96px}
+.sum h2{margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-variant-numeric:tabular-nums}
+.row span:first-child{color:var(--grey)}
+.row.total{border-top:1px solid var(--border);margin-top:8px;padding-top:16px;font-weight:700;font-size:20px}
+.row.total span:first-child{color:var(--ink)}
+.note{font-size:13px;color:var(--grey);margin:12px 0 0}
+.empty{background:#fff;border:1px dashed var(--border);border-radius:28px;padding:40px 24px;text-align:center}
+.empty p{color:var(--grey);margin:8px 0 20px}
+.tag{display:inline-block;font-size:12px;color:var(--grey);margin-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="panier.html" aria-label="Formadev, accueil"><i></i>Formadev</a>
+    <nav aria-label="Pages">
+      <a href="panier.html" aria-current="page">Panier <span class="badge" id="badge" aria-label="formations dans le panier">0</span></a>
+      <a href="contact.html">Contact</a>
+      <a href="connexion.html">Connexion</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h1 id="t-panier">Mon <span>panier</span></h1>
+    <p class="lead" id="cart-lead"></p>
+  </div>
+  <div class="cart">
+    <div>
+      <ul class="items" id="items"></ul>
+      <div class="empty" id="empty" hidden>
+        <h2>Votre panier est vide</h2>
+        <p>Retirez une formation par erreur ? Remettez les exemples pour continuer la démonstration.</p>
+        <button class="btn blue" type="button" id="reset">Remettre les formations</button>
+      </div>
+      <span class="tag">Formations, durées et prix : exemples pour la maquette.</span>
+    </div>
+    <aside class="sum" aria-labelledby="t-sum">
+      <h2 id="t-sum">Récapitulatif</h2>
+      <div class="row"><span>Sous-total HT</span><span id="ht">0,00 €</span></div>
+      <div class="row"><span>TVA 20 %</span><span id="tva">0,00 €</span></div>
+      <div class="row total"><span>Total TTC</span><span id="ttc">0,00 €</span></div>
+      <button class="btn blue block" type="button" id="checkout" style="margin-top:20px">Passer la commande</button>
+      <p class="note" id="checkout-note" role="status"></p>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+  var STORAGE_KEY='formadev_cart_ids';
+
+  var CATALOG=[
+    {id:'react',   titre:'React avancé',            duree:'3 jours', niveau:'Avancé',        prix:1290, bg:'#41bad5', a:'#425ed6', b:'#d6427b'},
+    {id:'ts',      titre:'TypeScript de A à Z',     duree:'2 jours', niveau:'Intermédiaire', prix:890,  bg:'#42d6c1', a:'#41bad5', b:'#fffbf6'},
+    {id:'docker',  titre:'Docker et CI/CD',         duree:'2 jours', niveau:'Intermédiaire', prix:950,  bg:'#425ed6', a:'#a0d8e4', b:'#42d68f'},
+    {id:'figma',   titre:'Design system avec Figma',duree:'1 jour',  niveau:'Débutant',      prix:590,  bg:'#d6427b', a:'#fffbf6', b:'#41bad5'}
+  ];
+
+  function loadCart(){
+    try{
+      var raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw)return CATALOG.slice();
+      var ids=JSON.parse(raw);
+      if(!Array.isArray(ids))return CATALOG.slice();
+      return ids.map(function(id){
+        return CATALOG.find(function(f){return f.id===id});
+      }).filter(Boolean);
+    }catch(e){
+      return CATALOG.slice();
+    }
+  }
+
+  function saveCart(items){
+    try{
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(items.map(function(f){return f.id})));
+    }catch(e){}
+  }
+
+  var cart=loadCart();
+  var list=$('#items'),empty=$('#empty');
+
+  function renderCart(){
+    saveCart(cart);
+    list.innerHTML='';
+    cart.forEach(function(f){
+      var li=document.createElement('li');li.className='item';
+      li.innerHTML=
+        '<div class="thumb" style="background:'+f.bg+'" aria-hidden="true">'+
+          '<b style="width:44px;height:44px;left:-8px;top:-8px;background:'+f.a+'"></b>'+
+          '<b style="width:30px;height:30px;right:6px;bottom:6px;background:'+f.b+'"></b></div>'+
+        '<div><h3></h3><p class="meta"></p></div>'+
+        '<div class="right"><span class="price"></span><button class="btn line sm rm" type="button"></button></div>';
+      $('h3',li).textContent=f.titre;
+      $('.meta',li).textContent=f.duree+' · '+f.niveau;
+      $('.price',li).textContent=eur.format(f.prix);
+      var b=$('.rm',li);b.textContent='Retirer';b.setAttribute('aria-label','Retirer '+f.titre+' du panier');
+      b.addEventListener('click',function(){
+        var i=cart.indexOf(f);cart.splice(i,1);renderCart();
+        var next=list.querySelectorAll('.rm')[Math.min(i,cart.length-1)];
+        (next||$('#reset')).focus();
+      });
+      list.appendChild(li);
+    });
+    var ht=cart.reduce(function(s,f){return s+f.prix},0),tva=ht*0.2;
+    $('#ht').textContent=eur.format(ht);$('#tva').textContent=eur.format(tva);$('#ttc').textContent=eur.format(ht+tva);
+    $('#badge').textContent=cart.length;
+    var n=cart.length;
+    $('#cart-lead').textContent=n?(n+(n>1?' formations ajoutées.':' formation ajoutée.')):'Aucune formation ajoutée.';
+    empty.hidden=n>0;
+    $('#checkout').disabled=!n;
+    $('#checkout-note').textContent='';
+  }
+
+  $('#reset').addEventListener('click',function(){
+    cart=CATALOG.slice();
+    renderCart();
+    if($('.rm'))$('.rm').focus();
+  });
+
+  $('#checkout').addEventListener('click',function(){
+    $('#checkout-note').textContent='Maquette : le paiement n’est pas branché.';
+  });
+
+  renderCart();
+})();
+</script>
+</body>
+</html>
