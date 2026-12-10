@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Formadev</title>
+<meta name="claude:search" content="Formulaire de contact Formadev avec validation des champs nom, e-mail et message. Palette crème, noir, bleu et vert, boutons en pilule, titres en Anton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design system Formadev : fond papier, encre, bleu primaire, vert secondaire, accent rose. Une colonne centrée, boutons et champs en pilule. */
+:root{
+  --paper:#fffbf6; --ink:#120e0d; --grey:#6b6b63; --border:#e3dad3;
+  --blue:#41bad5; --deep:#425ed6; --light:#a0d8e4; --green:#42d6c1; --dgreen:#42d68f; --pink:#d6427b; --err:#b8325f;
+  --display:'Anton','Impact',sans-serif; --body:'Archivo',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100%}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(40px,8vw,64px)}
+h2{font-size:26px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);background:var(--paper);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:26px;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--blue);position:relative;overflow:hidden;display:block}
+.logo i::before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--deep);left:-5px;top:-5px}
+.logo i::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--pink);right:2px;bottom:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+nav a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+nav a:hover{border-color:var(--ink)}
+.badge{min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px}
+main{padding:40px 0 72px}
+.lead{color:var(--grey);margin:12px 0 0;max-width:56ch}
+.head{margin-bottom:32px}
+.head h1 span{color:var(--blue)}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:500;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2a2321}
+.btn.blue{background:var(--deep);border-color:var(--deep)}
+.btn.blue:hover{background:#364fb8}
+.block{width:100%}
+/* formulaires */
+.narrow{max-width:520px}
+form{display:flex;flex-direction:column;gap:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-weight:600;font-size:14px}
+.ctl{width:100%;height:58px;border-radius:999px;border:1px solid var(--border);background:#fff;padding:0 24px;font-size:16px}
+textarea.ctl{height:auto;min-height:150px;border-radius:28px;padding:18px 24px;resize:vertical}
+.ctl::placeholder{color:var(--grey)}
+.ctl:focus{border-color:var(--deep);outline:none;box-shadow:0 0 0 3px rgba(66,94,214,.25)}
+.ctl[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.ctl[aria-invalid="false"]{border-color:var(--dgreen)}
+.err{color:var(--err);font-size:13px;font-weight:500;min-height:0;margin:0;padding-left:8px}
+.err:empty{display:none}
+.hint{font-size:13px;color:var(--grey);display:flex;justify-content:space-between;padding:0 8px}
+.ok{border-radius:24px;padding:20px 22px;background:#e9fbf3;border:1px solid var(--dgreen)}
+.ok strong{display:block;margin-bottom:4px}
+.ok[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="panier.html" aria-label="Formadev, accueil"><i></i>Formadev</a>
+    <nav aria-label="Pages">
+      <a href="panier.html">Panier <span class="badge" id="badge" aria-label="formations dans le panier">4</span></a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="connexion.html">Connexion</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="narrow">
+    <div class="head">
+      <h1 id="t-contact">Nous <span>contacter</span></h1>
+      <p class="lead">Une question sur une formation, un financement ou une date ? Écrivez-nous.</p>
+    </div>
+    <form id="f-contact" novalidate>
+      <div class="field">
+        <label for="c-nom">Nom</label>
+        <input class="ctl" id="c-nom" name="nom" type="text" autocomplete="name" placeholder="Camille Roy" aria-describedby="c-nom-e" required>
+        <p class="err" id="c-nom-e" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="c-mail">E-mail</label>
+        <input class="ctl" id="c-mail" name="mail" type="email" autocomplete="email" placeholder="camille@exemple.fr" aria-describedby="c-mail-e" required>
+        <p class="err" id="c-mail-e" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="c-msg">Message</label>
+        <textarea class="ctl" id="c-msg" name="msg" placeholder="Bonjour, je voudrais des informations sur…" aria-describedby="c-msg-e c-msg-h" required></textarea>
+        <div class="hint" id="c-msg-h"><span>10 caractères minimum</span><span id="c-count">0 / 1000</span></div>
+        <p class="err" id="c-msg-e" aria-live="polite"></p>
+      </div>
+      <button class="btn blue block" type="submit">Envoyer le message</button>
+      <div class="ok" id="c-ok" role="status" hidden><strong>Les champs sont valides.</strong>Cette maquette n'a pas de serveur : le message n'est pas envoyé.</div>
+    </form>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var STORAGE_KEY='formadev_cart_ids';
+
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var ids=JSON.parse(raw);
+      if(Array.isArray(ids))$('#badge').textContent=ids.length;
+    }
+  }catch(e){}
+
+  var MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function setErr(input,msg){
+    var e=$('#'+input.getAttribute('aria-describedby').split(' ')[0]);
+    e.textContent=msg||'';
+    input.setAttribute('aria-invalid',msg?'true':'false');
+    return !msg;
+  }
+
+  var rules={
+    'c-nom':function(v){v=v.trim();if(!v)return 'Saisissez votre nom.';if(v.length<2)return 'Le nom doit contenir au moins 2 caractères.';return ''},
+    'c-mail':function(v){v=v.trim();if(!v)return 'Saisissez votre adresse e-mail.';if(!MAIL.test(v))return 'Adresse invalide. Exemple : camille@exemple.fr';return ''},
+    'c-msg':function(v){v=v.trim();if(!v)return 'Écrivez votre message.';if(v.length<10)return 'Le message doit contenir au moins 10 caractères ('+v.length+' saisis).';if(v.length>1000)return 'Le message dépasse 1000 caractères.';return ''}
+  };
+
+  function check(input){return setErr(input,rules[input.id](input.value))}
+
+  var form=$('#f-contact');
+  var inputs=Array.prototype.slice.call(form.querySelectorAll('.ctl'));
+  inputs.forEach(function(i){
+    i.addEventListener('blur',function(){if(i.value||i.getAttribute('aria-invalid'))check(i)});
+    i.addEventListener('input',function(){$('#c-ok').hidden=true;if(i.getAttribute('aria-invalid')==='true')check(i)});
+  });
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var bad=null;
+    inputs.forEach(function(i){if(!check(i)&&!bad)bad=i});
+    if(bad){$('#c-ok').hidden=true;bad.focus();return}
+    $('#c-ok').hidden=false;
+  });
+
+  var msg=$('#c-msg');
+  msg.addEventListener('input',function(){$('#c-count').textContent=msg.value.length+' / 1000'});
+})();
+</script>
+</body>
+</html>
